@@ -2,7 +2,7 @@
 
 Summary: Tk graphical toolkit for the Tcl scripting language
 Name: tk
-Version: %{majorver}.8
+Version: %{majorver}.9
 Release: 1
 License: BSD
 Group: Development/Languages
@@ -115,6 +115,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/mann/*
 
 %changelog
+* Thu Dec  9 2004 Jens Petersen <petersen@redhat.com> - 8.4.9-1
+- latest stable release
+
 * Wed Nov 24 2004 Jens Petersen <petersen@redhat.com> - 8.4.8-1
 - update to latest release
 
