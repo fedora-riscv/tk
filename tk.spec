@@ -3,7 +3,7 @@
 Summary: Tk graphical toolkit for the Tcl scripting language
 Name: tk
 Version: %{majorver}.9
-Release: 1
+Release: 2
 License: BSD
 Group: Development/Languages
 URL: http://tcl.sourceforge.net/
@@ -101,7 +101,6 @@ rm -rf $RPM_BUILD_ROOT
 %{_bindir}/wish*
 %{_datadir}/%{name}%{majorver}
 %{_libdir}/lib%{name}%{majorver}.so
-%{_libdir}/%{name}Config.sh
 %{_libdir}/%{name}%{majorver}
 %{_mandir}/man1/*
 %doc README changes license.terms
@@ -111,10 +110,14 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/*
 %{_libdir}/lib%{name}.so
 %{_libdir}/lib%{name}stub%{majorver}.a
+%{_libdir}/%{name}Config.sh
 %{_mandir}/man3/*
 %{_mandir}/mann/*
 
 %changelog
+* Tue Dec 14 2004 Jens Petersen <petersen@redhat.com> - 8.4.9-2
+- move tkConfig.sh into -devel (Axel Thimm, 142724)
+
 * Thu Dec  9 2004 Jens Petersen <petersen@redhat.com> - 8.4.9-1
 - latest stable release
 
