@@ -115,6 +115,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/mann/*
 
 %changelog
+* Wed Nov 24 2004 Jens Petersen <petersen@redhat.com> - 8.4.8-1
+- update to latest release
+
 * Fri Oct 15 2004 Jens Petersen <petersen@redhat.com> - 8.4.7-2
 - move pkgIndex.tcl back into %{_libdir}/%{name}%{majorver} so that multilib
   parallel installs works (135310)
