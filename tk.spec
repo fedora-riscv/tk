@@ -2,8 +2,8 @@
 
 Summary: Tk graphical toolkit for the Tcl scripting language
 Name: tk
-Version: %{majorver}.5
-Release: 8
+Version: %{majorver}.6
+Release: 1
 License: BSD
 Group: Development/Languages
 URL: http://tcl.sourceforge.net/
@@ -117,6 +117,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/mann/*
 
 %changelog
+* Thu May 13 2004 Jens Petersen <petersen@redhat.com> - 8.4.6-1
+- update to 8.4.6
+
 * Wed Apr 21 2004 Jens Petersen <petersen@redhat.com> - 8.4.5-8
 - obsolete itcl since it also provided panedwindow.n (Warren Togami, 121414)
 
