@@ -2,8 +2,8 @@
 
 Summary: Tk graphical toolkit for the Tcl scripting language
 Name: tk
-Version: %{majorver}.6
-Release: 3
+Version: %{majorver}.7
+Release: 1
 License: BSD
 Group: Development/Languages
 URL: http://tcl.sourceforge.net/
@@ -17,8 +17,8 @@ BuildRequires: XFree86-devel, perl
 Obsoletes: itcl <= 3.2
 Patch1: tk-8.3.5-tclm4-soname.patch
 Patch2: tk-8.4.4-lib-perm.patch
-Patch3: tk-8.4.5-no_rpath.patch
-Patch4: tk-8.4.5-autoconf.patch
+Patch3: tk-8.4-no_rpath.patch
+Patch4: tk-8.4-autoconf.patch
 Patch5: tk-8.4.5-pkgIndex-loc.patch
 
 %description
@@ -117,6 +117,11 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/mann/*
 
 %changelog
+* Fri Jul 30 2004 Jens Petersen <petersen@redhat.com> - 8.4.7-1
+- update to 8.4.7
+  - replace tk-8.4.5-no_rpath.patch with tk-8.4-no_rpath.patch
+  - replace tk-8.4.5-autoconf.patch with tk-8.4-autoconf.patch
+
 * Tue Jun 15 2004 Elliot Lee <sopwith@redhat.com>
 - rebuilt
 
