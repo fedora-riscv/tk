@@ -1,0 +1,12 @@
+diff -u tk8.4.4/unix/Makefile.in~ tk8.4.4/unix/Makefile.in
+--- tk8.4.4/unix/Makefile.in~	2003-11-25 16:51:37.000000000 +0900
++++ tk8.4.4/unix/Makefile.in	2003-11-25 16:51:37.000000000 +0900
+@@ -531,7 +531,7 @@
+ 	    fi
+ 	@echo "Installing $(LIB_FILE) to $(LIB_INSTALL_DIR)/"
+ 	@@INSTALL_LIB@
+-	@chmod 555 $(LIB_INSTALL_DIR)/$(LIB_FILE)
++	@chmod 755 $(LIB_INSTALL_DIR)/$(LIB_FILE)
+ 	@echo "Installing wish as $(BIN_INSTALL_DIR)/wish$(VERSION)"
+ 	@$(INSTALL_PROGRAM) wish $(BIN_INSTALL_DIR)/wish$(VERSION)
+ 	@echo "Installing tkConfig.sh to $(LIB_INSTALL_DIR)/"
