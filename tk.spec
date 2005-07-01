@@ -2,12 +2,12 @@
 
 Summary: Tk graphical toolkit for the Tcl scripting language
 Name: tk
-Version: %{majorver}.9
-Release: 3
+Version: %{majorver}.11
+Release: 1
 License: BSD
 Group: Development/Languages
 URL: http://tcl.sourceforge.net/
-Source0: http://prdownloads.sourceforge.net/tcl/%{name}%{version}-src.tar.gz
+Source0: http://download.sourceforge.net/tcl/%{name}%{version}-src.tar.gz
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root
 Requires: tcl = %{version}
 Requires(post,postun): /sbin/ldconfig
@@ -41,10 +41,10 @@ The package contains the development files and man pages for tk.
 %setup -n %{name}%{version} -q
 
 # define DT SONAME in shared lib
-%patch1 -p1 -b .soname
-%patch2 -p1 -b .rolib
-%patch3 -p1 -b .no_rpath
-%patch4 -p1 -b .ac213
+%patch1 -p1 -b .1-soname
+%patch2 -p1 -b .2-rolib
+%patch3 -p1 -b .3-rpath
+%patch4 -p1 -b .4-ac213
 
 # patch1 touches tcl.m4
 cd unix
@@ -115,6 +115,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/mann/*
 
 %changelog
+* Fri Jul  1 2005 Jens Petersen <petersen@redhat.com> - 8.4.11-1
+- update to 8.4.11 stable release
+  - update tk-8.4.4-lib-perm.patch
+
 * Wed Mar  9 2005 Jens Petersen <petersen@redhat.com> - 8.4.9-3
 - tk-devel requires tcl-devel and xorg-x11-devel instead of XFree86-devel
 - use sed instead of perl for fixing tkConfig.sh
