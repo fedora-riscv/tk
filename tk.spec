@@ -3,7 +3,7 @@
 Summary: Tk graphical toolkit for the Tcl scripting language
 Name: tk
 Version: %{majorver}.11
-Release: 1
+Release: 2
 License: BSD
 Group: Development/Languages
 URL: http://tcl.sourceforge.net/
@@ -12,7 +12,7 @@ BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root
 Requires: tcl = %{version}
 Requires(post,postun): /sbin/ldconfig
 BuildRequires: tcl-devel = %{version}, autoconf
-BuildRequires: xorg-x11-devel, sed
+BuildRequires: libX11-devel, sed
 # panedwindow.n from itcl conflicts
 Obsoletes: itcl <= 3.2
 Patch1: tk-8.3.5-tclm4-soname.patch
@@ -29,7 +29,7 @@ Version: %{version}
 Summary: Tk graphical toolkit development files
 Group: Development/Languages
 URL: http://tcl.sourceforge.net/
-Requires: %{name} = %{version}-%{release}, tcl-devel = %{version}, xorg-x11-devel
+Requires: %{name} = %{version}-%{release}, tcl-devel = %{version}, libX11-devel
 
 %description devel
 When paired with the Tcl scripting language, Tk provides a fast and powerful
@@ -115,6 +115,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/mann/*
 
 %changelog
+* Tue Nov 15 2005 Warren Togami <wtogami@redhat.com> - 8.4.11-2
+- xorg-x11-devel -> libX11-devel
+
 * Fri Jul  1 2005 Jens Petersen <petersen@redhat.com> - 8.4.11-1
 - update to 8.4.11 stable release
   - update tk-8.4.4-lib-perm.patch
