@@ -3,7 +3,7 @@
 Summary: Tk graphical toolkit for the Tcl scripting language
 Name: tk
 Version: %{majorver}.11
-Release: 2
+Release: 2.1
 License: BSD
 Group: Development/Languages
 URL: http://tcl.sourceforge.net/
@@ -115,6 +115,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/mann/*
 
 %changelog
+* Fri Dec 09 2005 Jesse Keating <jkeating@redhat.com>
+- rebuilt
+
 * Tue Nov 15 2005 Warren Togami <wtogami@redhat.com> - 8.4.11-2
 - xorg-x11-devel -> libX11-devel
 
