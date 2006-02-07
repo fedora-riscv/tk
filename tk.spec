@@ -3,7 +3,7 @@
 Summary: Tk graphical toolkit for the Tcl scripting language
 Name: tk
 Version: %{majorver}.12
-Release: 1
+Release: 1.1
 License: BSD
 Group: Development/Languages
 URL: http://tcl.sourceforge.net/
@@ -117,6 +117,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/mann/*
 
 %changelog
+* Tue Feb 07 2006 Jesse Keating <jkeating@redhat.com> - 8.4.12-1.1
+- rebuilt for new gcc4.1 snapshot and glibc changes
+
 * Thu Feb 02 2006 David Cantrell <dcantrell@redhat.com> - 8.4.12-1
 - Upgraded to tk-8.4.12
 
