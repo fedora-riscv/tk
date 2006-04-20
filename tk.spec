@@ -2,8 +2,8 @@
 
 Summary: Tk graphical toolkit for the Tcl scripting language
 Name: tk
-Version: %{majorver}.12
-Release: 1.2
+Version: %{majorver}.13
+Release: 1
 License: BSD
 Group: Development/Languages
 URL: http://tcl.sourceforge.net/
@@ -18,8 +18,7 @@ Obsoletes: itcl <= 3.2
 Patch1: tk-8.3.5-tclm4-soname.patch
 Patch2: tk-8.4.4-lib-perm.patch
 Patch3: tk-8.4-no_rpath.patch
-Patch4: tk-8.4-autoconf.patch
-Patch5: tk-8.4.12-relid.patch
+Patch4: tk-8.4.13-autoconf.patch
 
 %description
 When paired with the Tcl scripting language, Tk provides a fast and powerful
@@ -46,7 +45,6 @@ The package contains the development files and man pages for tk.
 %patch2 -p1 -b .2-rolib
 %patch3 -p1 -b .3-rpath
 %patch4 -p1 -b .4-ac213
-%patch5 -p1 -b .5-relid
 
 # patch1 touches tcl.m4
 cd unix
@@ -117,6 +115,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/mann/*
 
 %changelog
+* Thu Apr 20 2006 David Cantrell <dcantrell@redhat.com> - 8.4.13-1
+- Upgraded to Tk 8.4.13
+
 * Fri Feb 10 2006 Jesse Keating <jkeating@redhat.com> - 8.4.12-1.2
 - bump again for double-long bug on ppc(64)
 
