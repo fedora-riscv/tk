@@ -3,7 +3,7 @@
 Summary: Tk graphical toolkit for the Tcl scripting language
 Name: tk
 Version: %{majorver}.13
-Release: 2
+Release: 3%{?dist}
 License: BSD
 Group: Development/Languages
 URL: http://tcl.sourceforge.net/
@@ -19,6 +19,7 @@ Patch1: tk-8.3.5-tclm4-soname.patch
 Patch2: tk-8.4.4-lib-perm.patch
 Patch3: tk-8.4-no_rpath.patch
 Patch4: tk-8.4.13-autoconf.patch
+Patch5: tk-8.4.13-cflags.patch
 
 %description
 When paired with the Tcl scripting language, Tk provides a fast and powerful
@@ -45,6 +46,7 @@ The package contains the development files and man pages for tk.
 %patch2 -p1 -b .2-rolib
 %patch3 -p1 -b .3-rpath
 %patch4 -p1 -b .4-ac213
+%patch5 -p1 -b .5-cflags
 
 # patch1 touches tcl.m4
 cd unix
@@ -115,6 +117,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/mann/*
 
 %changelog
+* Thu Jul 20 2006 David Cantrell <dcantrell@redhat.com> - 8.4.13-3
+- Patch from Dennis Gilmore <dennis@ausil.us> for sparc64 (#199378)
+
 * Wed Jul 12 2006 Jesse Keating <jkeating@redhat.com> - 8.4.13-2
 - rebuild
 
