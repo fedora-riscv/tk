@@ -1,9 +1,9 @@
-%define majorver 8.4
+%define majorver 8.5
 
 Summary: Tk graphical toolkit for the Tcl scripting language
 Name: tk
-Version: %{majorver}.13
-Release: 3%{?dist}
+Version: %{majorver}a5
+Release: 1%{?dist}
 License: BSD
 Group: Development/Languages
 URL: http://tcl.sourceforge.net/
@@ -16,7 +16,7 @@ BuildRequires: libX11-devel, sed
 # panedwindow.n from itcl conflicts
 Obsoletes: itcl <= 3.2
 Patch1: tk-8.3.5-tclm4-soname.patch
-Patch2: tk-8.4.4-lib-perm.patch
+Patch2: tk-8.5a5-lib-perm.patch
 Patch3: tk-8.4-no_rpath.patch
 Patch4: tk-8.4.13-autoconf.patch
 Patch5: tk-8.4.13-cflags.patch
@@ -45,7 +45,7 @@ The package contains the development files and man pages for tk.
 %patch1 -p1 -b .1-soname
 %patch2 -p1 -b .2-rolib
 %patch3 -p1 -b .3-rpath
-%patch4 -p1 -b .4-ac213
+#%patch4 -p1 -b .4-ac213
 %patch5 -p1 -b .5-cflags
 
 # patch1 touches tcl.m4
@@ -55,7 +55,7 @@ autoconf
 %build
 TOPDIR=$PWD
 cd unix
-%configure
+%configure --enable-xft
 make %{?_smp_mflags} TK_LIBRARY=%{_datadir}/%{name}%{majorver}
 
 # do not run "make test" by default since it requires an X display
@@ -117,6 +117,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/mann/*
 
 %changelog
+* Mon Dec 18 2006 Marcela Maslanova <mmaslano@redhat.com> - 8.5a5-1
+- update: version 8.5a5
+- Resolves: rhbz#160442
+
 * Thu Jul 20 2006 David Cantrell <dcantrell@redhat.com> - 8.4.13-3
 - Patch from Dennis Gilmore <dennis@ausil.us> for sparc64 (#199378)
 
