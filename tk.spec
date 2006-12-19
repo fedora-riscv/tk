@@ -15,11 +15,11 @@ BuildRequires: tcl-devel = %{version}, autoconf
 BuildRequires: libX11-devel, sed
 # panedwindow.n from itcl conflicts
 Obsoletes: itcl <= 3.2
-Patch1: tk-8.3.5-tclm4-soname.patch
+Patch1: tk-8.5a5-tclm4-soname.patch
 Patch2: tk-8.5a5-lib-perm.patch
-Patch3: tk-8.4-no_rpath.patch
+Patch3: tk-8.5a5-no_rpath.patch
 Patch4: tk-8.4.13-autoconf.patch
-Patch5: tk-8.4.13-cflags.patch
+Patch5: tk-8.5a5-cflags.patch
 
 %description
 When paired with the Tcl scripting language, Tk provides a fast and powerful
