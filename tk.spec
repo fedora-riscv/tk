@@ -117,7 +117,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/mann/*
 
 %changelog
-* Mon Dec 18 2006 Marcela Maslanova <mmaslano@redhat.com> - 8.5a5-1
+* Thu Jan 25 2007 Marcela Maslanova <mmaslano@redhat.com> - 8.5a5-1
 - update: version 8.5a5
 - Resolves: rhbz#160442
 
