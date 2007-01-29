@@ -11,7 +11,7 @@ Source0: http://download.sourceforge.net/tcl/%{name}%{version}-src.tar.gz
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root
 Requires: tcl = %{version}
 Requires(post,postun): /sbin/ldconfig
-BuildRequires: tcl-devel = %{version}, autoconf
+BuildRequires: tcl-devel >= %{version}, autoconf
 BuildRequires: libX11-devel, sed
 # panedwindow.n from itcl conflicts
 Obsoletes: itcl <= 3.2
