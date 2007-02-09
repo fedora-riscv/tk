@@ -1,9 +1,11 @@
-%define majorver 8.5
+%define majorver 8.4
+%define epoch 1
 
 Summary: Tk graphical toolkit for the Tcl scripting language
 Name: tk
-Version: %{majorver}a5
+Version: %{majorver}.13
 Release: 1%{?dist}
+Epoch:   %{epoch}
 License: BSD
 Group: Development/Languages
 URL: http://tcl.sourceforge.net/
@@ -11,15 +13,15 @@ Source0: http://download.sourceforge.net/tcl/%{name}%{version}-src.tar.gz
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root
 Requires: tcl = %{version}
 Requires(post,postun): /sbin/ldconfig
-BuildRequires: tcl-devel >= %{version}, autoconf
+BuildRequires: tcl-devel = %{version}, autoconf
 BuildRequires: libX11-devel, sed
 # panedwindow.n from itcl conflicts
 Obsoletes: itcl <= 3.2
-Patch1: tk-8.5a5-tclm4-soname.patch
-Patch2: tk-8.5a5-lib-perm.patch
-Patch3: tk-8.5a5-no_rpath.patch
+Patch1: tk-8.3.5-tclm4-soname.patch
+Patch2: tk-8.4.4-lib-perm.patch
+Patch3: tk-8.4-no_rpath.patch
 Patch4: tk-8.4.13-autoconf.patch
-Patch5: tk-8.5a5-cflags.patch
+Patch5: tk-8.4.13-cflags.patch
 
 %description
 When paired with the Tcl scripting language, Tk provides a fast and powerful
@@ -45,7 +47,7 @@ The package contains the development files and man pages for tk.
 %patch1 -p1 -b .1-soname
 %patch2 -p1 -b .2-rolib
 %patch3 -p1 -b .3-rpath
-#%patch4 -p1 -b .4-ac213
+%patch4 -p1 -b .4-ac213
 %patch5 -p1 -b .5-cflags
 
 # patch1 touches tcl.m4
@@ -55,7 +57,7 @@ autoconf
 %build
 TOPDIR=$PWD
 cd unix
-%configure --enable-xft
+%configure
 make %{?_smp_mflags} TK_LIBRARY=%{_datadir}/%{name}%{majorver}
 
 # do not run "make test" by default since it requires an X display
@@ -117,6 +119,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/mann/*
 
 %changelog
+* Fri Feb 07 2007 David Cantrell <dcantrell@redhat.com> - 1:8.4.13-1
+- Revert to tk-8.4.13 since tcl has been reverted
+
 * Thu Jan 25 2007 Marcela Maslanova <mmaslano@redhat.com> - 8.5a5-1
 - update: version 8.5a5
 - Resolves: rhbz#160442
