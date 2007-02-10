@@ -4,7 +4,7 @@
 Summary: Tk graphical toolkit for the Tcl scripting language
 Name: tk
 Version: %{majorver}.13
-Release: 1%{?dist}
+Release: 2%{?dist}
 Epoch:   %{epoch}
 License: BSD
 Group: Development/Languages
@@ -32,7 +32,8 @@ Version: %{version}
 Summary: Tk graphical toolkit development files
 Group: Development/Languages
 URL: http://tcl.sourceforge.net/
-Requires: %{name} = %{version}-%{release}, tcl-devel = %{epoch}:%{version}
+Requires: %{name} = %{epoch}:%{version}-%{release}
+Requires: tcl-devel = %{epoch}:%{version}
 Requires: libX11-devel
 
 %description devel
@@ -120,7 +121,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/mann/*
 
 %changelog
-* Fri Feb 07 2007 David Cantrell <dcantrell@redhat.com> - 1:8.4.13-1
+* Sat Feb 10 2007 David Cantrell <dcantrell@redhat.com> - 1:8.4.13-2
+- Require correct tk package on tk-devel
+
+* Fri Feb 09 2007 David Cantrell <dcantrell@redhat.com> - 1:8.4.13-1
 - Revert to tk-8.4.13 since tcl has been reverted
 
 * Thu Jan 25 2007 Marcela Maslanova <mmaslano@redhat.com> - 8.5a5-1
