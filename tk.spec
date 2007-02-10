@@ -32,7 +32,8 @@ Version: %{version}
 Summary: Tk graphical toolkit development files
 Group: Development/Languages
 URL: http://tcl.sourceforge.net/
-Requires: %{name} = %{version}-%{release}, tcl-devel = %{version}, libX11-devel
+Requires: %{name} = %{version}-%{release}, tcl-devel = %{epoch}:%{version}
+Requires: libX11-devel
 
 %description devel
 When paired with the Tcl scripting language, Tk provides a fast and powerful
