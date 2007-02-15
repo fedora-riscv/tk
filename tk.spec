@@ -4,7 +4,7 @@ Summary: Tk graphical toolkit for the Tcl scripting language
 Name: tk
 Version: %{majorver}.13
 Release: 4%{?dist}
-Epoch:   %{epoch}
+Epoch:   1
 License: BSD
 Group: Development/Languages
 URL: http://tcl.sourceforge.net
