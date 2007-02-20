@@ -51,12 +51,9 @@ The package contains the development files and man pages for tk.
 %patch5 -p1 -b .5-cflags
 
 # patch1 touches tcl.m4
-TOPDIR=$PWD
-cd unix
-autoconf
-
 %build
 cd unix
+autoconf
 %configure
 make %{?_smp_mflags} TK_LIBRARY=%{_datadir}/%{name}%{majorver}
 
