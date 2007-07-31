@@ -2,8 +2,8 @@
 
 Summary: The graphical toolkit for the Tcl scripting language
 Name: tk
-Version: %{majorver}.13
-Release: 5%{?dist}
+Version: %{majorver}.15
+Release: 1%{?dist}
 Epoch:   1
 License: BSD
 Group: Development/Languages
@@ -17,11 +17,7 @@ BuildRequires: tcl-devel = %{epoch}:%{version}, autoconf
 BuildRequires: libX11-devel
 # panedwindow.n from itcl conflicts
 Conflicts: itcl <= 3.2
-Patch1: tk-8.3.5-tclm4-soname.patch
-Patch2: tk-8.4.4-lib-perm.patch
-Patch3: tk-8.4-no_rpath.patch
-Patch4: tk-8.4.13-autoconf.patch
-Patch5: tk-8.4.13-cflags.patch
+Patch1: tk-confi.patch
 
 %description
 When paired with the Tcl scripting language, Tk provides a fast and powerful
@@ -43,14 +39,8 @@ The package contains the development files and man pages for tk.
 %prep
 %setup -n %{name}%{version} -q
 
-# define DT SONAME in shared lib
-%patch1 -p1 -b .1-soname
-%patch2 -p1 -b .2-rolib
-%patch3 -p1 -b .3-rpath
-%patch4 -p1 -b .4-ac213
-%patch5 -p1 -b .5-cflags
+%patch1  -p1 -b .confi
 
-# patch1 touches tcl.m4
 %build
 cd unix
 autoconf
@@ -63,7 +53,7 @@ make %{?_smp_mflags} TK_LIBRARY=%{_datadir}/%{name}%{majorver}
 %{!?_with_check: %define _with_check 0}
 
 %if %{_with_check}
-  make test
+#  make test
 %endif
 
 %install
@@ -117,6 +107,9 @@ rm -rf %{buildroot}
 %{_mandir}/man3/*
 
 %changelog
+* Tue Jul 31 2007 Marcela Maslanova <mmaslano@redhat.com> - 1:8.4.15-1
+- Update tk8.4.15
+
 * Thu Feb 20 2007 Marcela Maslanova <mmaslano@redhat.com> - 1:8.4.13-5
 - rhbz#226494 review again
 
