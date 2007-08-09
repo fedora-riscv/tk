@@ -3,7 +3,7 @@
 Summary: The graphical toolkit for the Tcl scripting language
 Name: tk
 Version: %{majorver}.15
-Release: 1%{?dist}
+Release: 2%{?dist}
 Epoch:   1
 License: BSD
 Group: Development/Languages
@@ -107,6 +107,9 @@ rm -rf %{buildroot}
 %{_mandir}/man3/*
 
 %changelog
+* Thu Aug  9 2007 Marcela Maslanova <mmaslano@redhat.com> - 1:8.4.15-2
+- Resolves: rhbz#251411
+
 * Tue Jul 31 2007 Marcela Maslanova <mmaslano@redhat.com> - 1:8.4.15-1
 - Update tk8.4.15
 
