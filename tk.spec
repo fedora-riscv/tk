@@ -3,9 +3,9 @@
 Summary: The graphical toolkit for the Tcl scripting language
 Name: tk
 Version: %{majorver}.15
-Release: 2%{?dist}
+Release: 3%{?dist}
 Epoch:   1
-License: BSD
+License: TCL
 Group: Development/Languages
 URL: http://tcl.sourceforge.net
 Source0: http://download.sourceforge.net/tcl/%{name}%{version}-src.tar.gz
@@ -107,6 +107,9 @@ rm -rf %{buildroot}
 %{_mandir}/man3/*
 
 %changelog
+* Thu Aug  9 2007 Marcela Maslanova <mmaslano@redhat.com> - 1:8.4.15-3
+- check licence, build for mass rebuild
+
 * Thu Aug  9 2007 Marcela Maslanova <mmaslano@redhat.com> - 1:8.4.15-2
 - Resolves: rhbz#251411
 
