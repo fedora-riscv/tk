@@ -1,9 +1,9 @@
-%define majorver 8.4
+%define majorver 8.5
 
 Summary: The graphical toolkit for the Tcl scripting language
 Name: tk
-Version: %{majorver}.15
-Release: 5%{?dist}
+Version: %{majorver}.0
+Release: 1%{?dist}
 Epoch:   1
 License: TCL
 Group: Development/Languages
@@ -14,11 +14,11 @@ Requires: tcl = %{epoch}:%{version}
 Requires(post): /sbin/ldconfig
 Requires(postun): /sbin/ldconfig
 BuildRequires: tcl-devel = %{epoch}:%{version}, autoconf
-BuildRequires: libX11-devel, gawk
+BuildRequires: libX11-devel
 # panedwindow.n from itcl conflicts
 Conflicts: itcl <= 3.2
-Patch1: tk-confi.patch
-Patch2: tk-gifoverflow.patch
+Patch1: tk8.5-make.patch
+Patch2: tk8.5-conf.patch
 
 %description
 When paired with the Tcl scripting language, Tk provides a fast and powerful
@@ -40,8 +40,8 @@ The package contains the development files and man pages for tk.
 %prep
 %setup -n %{name}%{version} -q
 
-%patch1 -p1 -b .confi
-%patch2 -p1 -b .buffer
+%patch1 -p1 -b .make
+%patch2 -p1 -b .conf
 
 %build
 cd unix
@@ -62,23 +62,23 @@ make %{?_smp_mflags} TK_LIBRARY=%{_datadir}/%{name}%{majorver}
 rm -rf %{buildroot}
 make install -C unix INSTALL_ROOT=%{buildroot} TK_LIBRARY=%{_datadir}/%{name}%{majorver}
 
-ln -s wish%{majorver} %{buildroot}%{_bindir}/wish
+#ln -s wish%{majorver} %{buildroot}%{_bindir}/wish
 
 # for linking with -l%{name}
 ln -s lib%{name}%{majorver}.so %{buildroot}%{_libdir}/lib%{name}.so
 
-mkdir -p %buildroot/%{_includedir}/%{name}-private/{generic,unix}
-find generic unix -name "*.h" -exec cp -p '{}' %buildroot/%{_includedir}/%{name}-private/'{}' ';'
-( cd %buildroot/%{_includedir}
+mkdir -p $RPM_BUILD_ROOT/%{_includedir}/%{name}-private/{generic/ttk,unix}
+find generic unix -name "*.h" -exec cp -p '{}' $RPM_BUILD_ROOT/%{_includedir}/%{name}-private/'{}' ';'
+( cd $RPM_BUILD_ROOT/%{_includedir}
   for i in *.h ; do
-    [ -f %buildroot/%{_includedir}/%{name}-private/generic/$i ] && ln -sf ../../$i %buildroot/%{_includedir}/%{name}-private/generic ;
+    [ -f $RPM_BUILD_ROOT/%{_includedir}/%{name}-private/generic/$i ] && ln -sf ../../$i $RPM_BUILD_ROOT/%{_includedir}/%{name}-private/generic ;
   done
 )
 
 # remove buildroot traces
-sed -i -e "s|$PWD/unix|%{_libdir}|; s|$PWD|%{_includedir}/%{name}-private|" %buildroot/%{_libdir}/%{name}Config.sh
-rm -rf %buildroot/%{_datadir}/%{name}%{majorver}/tkAppInit.c
-rm -rf %buildroot/%{_datadir}/%{name}%{majorver}/prolog.ps
+sed -i -e "s|$PWD/unix|%{_libdir}|; s|$PWD|%{_includedir}/%{name}-private|" $RPM_BUILD_ROOT/%{_libdir}/%{name}Config.sh
+rm -rf $RPM_BUILD_ROOT/%{_datadir}/%{name}%{majorver}/tkAppInit.c
+rm -rf $RPM_BUILD_ROOT/%{_datadir}/%{name}%{majorver}/prolog.ps
 
 %clean
 rm -rf %{buildroot}
@@ -109,6 +109,9 @@ rm -rf %{buildroot}
 %{_mandir}/man3/*
 
 %changelog
+* Wed Jan  2 2008 Marcela Maslanova <mmaslano@redhat.com> - 1:8.5.0-1
+- upgrade on the 8.5.0
+
 * Mon Sep 17 2007 Marcela Maslanova <mmaslano@redhat.com> - 1:8.4.15-5
 - CVE-2007-4851 Tk GIF processing buffer overflow
 - Resolves: rhbz#290991
