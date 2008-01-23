@@ -2,8 +2,8 @@
 
 Summary: The graphical toolkit for the Tcl scripting language
 Name: tk
-Version: %{majorver}.15
-Release: 5%{?dist}
+Version: %{majorver}.17
+Release: 1%{?dist}
 Epoch:   1
 License: TCL
 Group: Development/Languages
@@ -18,7 +18,6 @@ BuildRequires: libX11-devel, gawk
 # panedwindow.n from itcl conflicts
 Conflicts: itcl <= 3.2
 Patch1: tk-confi.patch
-Patch2: tk-gifoverflow.patch
 
 %description
 When paired with the Tcl scripting language, Tk provides a fast and powerful
@@ -41,7 +40,6 @@ The package contains the development files and man pages for tk.
 %setup -n %{name}%{version} -q
 
 %patch1 -p1 -b .confi
-%patch2 -p1 -b .buffer
 
 %build
 cd unix
@@ -109,6 +107,9 @@ rm -rf %{buildroot}
 %{_mandir}/man3/*
 
 %changelog
+* Wed Jan 23 2008 Marcela Maslanova <mmaslano@redhat.com> - 1:8.4.17-1
+- update 8.4.17
+
 * Mon Sep 17 2007 Marcela Maslanova <mmaslano@redhat.com> - 1:8.4.15-5
 - CVE-2007-4851 Tk GIF processing buffer overflow
 - Resolves: rhbz#290991
