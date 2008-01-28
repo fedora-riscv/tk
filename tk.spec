@@ -3,7 +3,7 @@
 Summary: The graphical toolkit for the Tcl scripting language
 Name: tk
 Version: %{majorver}.13
-Release: 6%{?dist}
+Release: 7%{?dist}
 Epoch:   1
 License: BSD
 Group: Development/Languages
@@ -23,6 +23,7 @@ Patch3: tk-8.4-no_rpath.patch
 Patch4: tk-8.4.13-autoconf.patch
 Patch5: tk-8.4.13-cflags.patch
 Patch6: tk-gifoverflow.patch
+Patch7: tk8.5-imgGif.patch
 
 %description
 When paired with the Tcl scripting language, Tk provides a fast and powerful
@@ -51,6 +52,7 @@ The package contains the development files and man pages for tk.
 %patch4 -p1 -b .4-ac213
 %patch5 -p1 -b .5-cflags
 %patch6 -p1 -b .6-gif
+%patch7 -p1 -b .7-imgGIF
 
 # patch1 touches tcl.m4
 %build
@@ -119,6 +121,10 @@ rm -rf %{buildroot}
 %{_mandir}/man3/*
 
 %changelog
+* Mon Jan 28 2008 Marcela Maslanova <mmaslano@redhat.com> - 1:8.4.13-7
+- attached upstream patch
+- similar to CVE-2006-4484, problem with GIF again #430100
+
 * Mon Oct 15 2007 Marcela Maslanova <mmaslano@redhat.com> - 1:8.4.13-6
 - CVE-2007-5137 gif buffer overflow
 
