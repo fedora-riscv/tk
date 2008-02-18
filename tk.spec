@@ -2,8 +2,8 @@
 
 Summary: The graphical toolkit for the Tcl scripting language
 Name: tk
-Version: %{majorver}.0
-Release: 4%{?dist}
+Version: %{majorver}.1
+Release: 1%{?dist}
 Epoch:   1
 License: TCL
 Group: Development/Languages
@@ -113,6 +113,9 @@ rm -rf %{buildroot}
 %{_mandir}/man3/*
 
 %changelog
+* Mon Feb 18 2008 Marcela Maslanova <mmaslano@redhat.com> - 1:8.5.1-1
+- new version tk8.5.1
+
 * Fri Jan 25 2008 Marcela Maslanova <mmaslano@redhat.com> - 1:8.5.0-4
 - attached upstream patch
 - similar to CVE-2006-4484, problem with GIF again #430100
