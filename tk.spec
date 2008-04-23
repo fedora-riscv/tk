@@ -18,7 +18,6 @@ BuildRequires: libX11-devel, gawk
 # panedwindow.n from itcl conflicts
 Conflicts: itcl <= 3.2
 Patch1: tk-confi.patch
-Patch2: tk8.5-imgGif.patch
 
 %description
 When paired with the Tcl scripting language, Tk provides a fast and powerful
@@ -41,7 +40,6 @@ The package contains the development files and man pages for tk.
 %setup -n %{name}%{version} -q
 
 %patch1 -p1 -b .confi
-%patch2 -p1 -b .GIF
 
 %build
 cd unix
@@ -111,6 +109,7 @@ rm -rf %{buildroot}
 %changelog
 * Wed Apr 23 2008 Marcela Maslanova <mmaslano@redhat.com> - 1:8.4.19-1
 - update 8.4.19
+- remove previous patch
 
 * Mon Jan 28 2008 Marcela Maslanova <mmaslano@redhat.com> - 1:8.4.17-2
 - attached upstream patch
