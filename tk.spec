@@ -2,8 +2,8 @@
 
 Summary: The graphical toolkit for the Tcl scripting language
 Name: tk
-Version: %{majorver}.1
-Release: 4%{?dist}
+Version: %{majorver}.2
+Release: 1%{?dist}
 Epoch:   1
 License: TCL
 Group: Development/Languages
@@ -112,6 +112,9 @@ rm -rf %{buildroot}
 %{_mandir}/man3/*
 
 %changelog
+* Mon May 19 2008 Marcela Maslanova <mmaslano@redhat.com> - 1:8.5.2-1
+- new version tk8.5.2
+
 * Fri May  9 2008 Marcela Maslanova <mmaslano@redhat.com> - 1:8.5.1-4
 - 445836 added BR (thanks to jamatos)
 
