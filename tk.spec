@@ -1,8 +1,9 @@
 %define majorver 8.5
+%define vers %{majorver}.3
 
 Summary: The graphical toolkit for the Tcl scripting language
 Name: tk
-Version: %{majorver}.2
+Version: %{vers}
 Release: 1%{?dist}
 Epoch:   1
 License: TCL
@@ -112,6 +113,9 @@ rm -rf %{buildroot}
 %{_mandir}/man3/*
 
 %changelog
+* Fri Jul 25 2008 Marcela Maslanova <mmaslano@redhat.com> - 1:8.5.3-1
+- update to 8.5.3
+
 * Mon May 19 2008 Marcela Maslanova <mmaslano@redhat.com> - 1:8.5.2-1
 - new version tk8.5.2
 
