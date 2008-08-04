@@ -4,7 +4,7 @@
 Summary: The graphical toolkit for the Tcl scripting language
 Name: tk
 Version: %{vers}
-Release: 2%{?dist}
+Release: 3%{?dist}
 Epoch:   1
 License: TCL
 Group: Development/Languages
@@ -23,7 +23,7 @@ Obsoletes: tile <= 0.8.2
 Provides: tile = 0.8.2
 Patch1: tk8.5-make.patch
 Patch2: tk8.5-conf.patch
-Patch3: tk-8.5.3-crash.patch
+Patch3: genericevent.patch
 
 %description
 When paired with the Tcl scripting language, Tk provides a fast and powerful
@@ -47,7 +47,7 @@ The package contains the development files and man pages for tk.
 
 %patch1 -p1 -b .make
 %patch2 -p1 -b .conf
-%patch3 -p1 -b .crash
+%patch3 -p1 -b .crash1
 
 %build
 cd unix
@@ -115,6 +115,10 @@ rm -rf %{buildroot}
 %{_mandir}/man3/*
 
 %changelog
+* Mon Aug  4 2008 Marcela Maslanova <mmaslano@redhat.com> - 1:8.5.3-3
+- previous bug - remove my patch, add upstream patch
+- Problem is updated xorg, which changed behaviour of GenericEvent
+
 * Tue Jul 29 2008 Marcela Maslanova <mmaslano@redhat.com> - 1:8.5.3-2
 - fix 456922 - crash gitk resolved
 
