@@ -1,5 +1,5 @@
 %define majorver 8.5
-%define vers %{majorver}.3
+%define vers %{majorver}.5
 
 Summary: The graphical toolkit for the Tcl scripting language
 Name: tk
@@ -23,7 +23,6 @@ Obsoletes: tile <= 0.8.2
 Provides: tile = 0.8.2
 Patch1: tk8.5-make.patch
 Patch2: tk8.5-conf.patch
-Patch3: genericevent.patch
 
 %description
 When paired with the Tcl scripting language, Tk provides a fast and powerful
@@ -47,7 +46,6 @@ The package contains the development files and man pages for tk.
 
 %patch1 -p1 -b .make
 %patch2 -p1 -b .conf
-%patch3 -p1 -b .crash1
 
 %build
 cd unix
@@ -115,6 +113,9 @@ rm -rf %{buildroot}
 %{_mandir}/man3/*
 
 %changelog
+* Wed Nov 19 2008 Marcela Maslanova <mmaslano@redhat.com> - 1:8.5.5-1
+- update to 8.5.5
+
 * Wed Aug  6 2008 Marcela Maslanova <mmaslano@redhat.com> - 1:8.5.3-4
 - rewrite patch once more - the same way how upstream fix it
 
