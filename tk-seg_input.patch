@@ -1,0 +1,67 @@
+diff -up tk8.5.3/generic/tkEvent.c.seg tk8.5.3/generic/tkEvent.c
+--- tk8.5.3/generic/tkEvent.c.seg	2009-03-26 10:41:49.000000000 +0100
++++ tk8.5.3/generic/tkEvent.c	2009-03-26 10:47:12.000000000 +0100
+@@ -247,16 +247,10 @@ InvokeFocusHandlers(
+     }
+ 
+     /*
+-     * MouseWheel events are not focus specific on Mac OS X.
++     * Only key-related events are directed according to the focus.
+      */
+ 
+-#ifdef MAC_OSX_TK
+-#define FOCUS_DIRECTED_EVENT_MASK (KeyPressMask|KeyReleaseMask)
+-#else
+-#define	FOCUS_DIRECTED_EVENT_MASK (KeyPressMask|KeyReleaseMask|MouseWheelMask)
+-#endif
+-
+-    if (mask & FOCUS_DIRECTED_EVENT_MASK) {
++    if (mask & (KeyPressMask|KeyReleaseMask)) {
+ 	(*winPtrPtr)->dispPtr->lastEventTime = eventPtr->xkey.time;
+ 	*winPtrPtr = TkFocusKeyEvent(*winPtrPtr, eventPtr);
+ 	if (*winPtrPtr == NULL) {
+@@ -795,7 +789,7 @@ InvokeGenericHandlers(
+ 	    int done;
+ 
+ 	    tsdPtr->handlersActive++;
+-	    done = (*curPtr->proc)(curPtr->clientData, eventPtr);
++	    done = curPtr->proc(curPtr->clientData, eventPtr);
+ 	    tsdPtr->handlersActive--;
+ 	    if (done) {
+ 		return done;
+@@ -1388,7 +1382,7 @@ Tk_HandleEvent(
+ 	for (handlerPtr = winPtr->handlerList; handlerPtr != NULL; ) {
+ 	    if ((handlerPtr->mask & mask) != 0) {
+ 		ip.nextHandler = handlerPtr->nextPtr;
+-		(*(handlerPtr->proc))(handlerPtr->clientData, eventPtr);
++		handlerPtr->proc(handlerPtr->clientData, eventPtr);
+ 		handlerPtr = ip.nextHandler;
+ 	    } else {
+ 		handlerPtr = handlerPtr->nextPtr;
+@@ -1792,7 +1786,7 @@ WindowEventProc(
+ 	return 0;
+     }
+     if (tsdPtr->restrictProc != NULL) {
+-	result = (*tsdPtr->restrictProc)(tsdPtr->restrictArg, &wevPtr->event);
++	result = tsdPtr->restrictProc(tsdPtr->restrictArg, &wevPtr->event);
+ 	if (result != TK_PROCESS_EVENT) {
+ 	    if (result == TK_DEFER_EVENT) {
+ 		return 0;
+@@ -2058,7 +2052,7 @@ TkFinalize(
+ 
+ 	firstExitPtr = exitPtr->nextPtr;
+ 	Tcl_MutexUnlock(&exitMutex);
+-	(*exitPtr->proc)(exitPtr->clientData);
++	exitPtr->proc(exitPtr->clientData);
+ 	ckfree((char *) exitPtr);
+ 	Tcl_MutexLock(&exitMutex);
+     }
+@@ -2108,7 +2102,7 @@ TkFinalizeThread(
+ 	     */
+ 
+ 	    tsdPtr->firstExitPtr = exitPtr->nextPtr;
+-	    (*exitPtr->proc)(exitPtr->clientData);
++	    exitPtr->proc(exitPtr->clientData);
+ 	    ckfree((char *) exitPtr);
+ 	}
+     }
