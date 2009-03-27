@@ -4,7 +4,7 @@
 Summary: The graphical toolkit for the Tcl scripting language
 Name: tk
 Version: %{vers}
-Release: 6%{?dist}
+Release: 7%{?dist}
 Epoch:   1
 License: TCL
 Group: Development/Languages
@@ -25,7 +25,6 @@ Patch1: tk8.5-make.patch
 Patch2: tk8.5-conf.patch
 Patch3: genericevent.patch
 Patch4: tk-8.5.6-segv_due_XCreateIC.patch
-Patch5: tk-seg_input.patch
 
 %description
 When paired with the Tcl scripting language, Tk provides a fast and powerful
@@ -51,7 +50,6 @@ The package contains the development files and man pages for tk.
 %patch2 -p1 -b .conf
 %patch3 -p1 -b .crash1
 %patch4 -p1 -b .crash2
-%patch5 -p1 -b .seg
 
 %build
 cd unix
@@ -119,6 +117,10 @@ rm -rf %{buildroot}
 %{_mandir}/man3/*
 
 %changelog
+* Fri Mar 27 2009 Marcela Mašláňová <mmaslano@redhat.com> - 1:8.5.3-7
+- revert to previous state. 480742 was fixed by another update of libX111
+- (this wasn't build)
+
 * Thu Mar 26 2009 Marcela Mašláňová <mmaslano@redhat.com> - 1:8.5.3-6
 - 480742 patch fixes the input method. The reason for this behaviour
  is still unknown. Backported from rawhide from 8.6.b1
