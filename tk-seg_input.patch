@@ -1,6 +1,6 @@
-diff -up tk8.5.6/generic/tkEvent.c.old tk8.5.6/generic/tkEvent.c
---- tk8.5.6/generic/tkEvent.c.old	2008-08-05 22:31:53.000000000 +0200
-+++ tk8.5.6/generic/tkEvent.c	2009-02-23 12:37:23.000000000 +0100
+diff -up tk8.5.7/generic/tkEvent.c.old tk8.5.7/generic/tkEvent.c
+--- tk8.5.7/generic/tkEvent.c.old	2008-08-05 22:31:53.000000000 +0200
++++ tk8.5.7/generic/tkEvent.c	2009-02-23 12:37:23.000000000 +0100
 @@ -247,16 +247,10 @@ InvokeFocusHandlers(
      }
  
@@ -20,18 +20,6 @@ diff -up tk8.5.6/generic/tkEvent.c.old tk8.5.6/generic/tkEvent.c
  	(*winPtrPtr)->dispPtr->lastEventTime = eventPtr->xkey.time;
  	*winPtrPtr = TkFocusKeyEvent(*winPtrPtr, eventPtr);
  	if (*winPtrPtr == NULL) {
-@@ -359,6 +353,11 @@ CreateXIC(
- 	XFree(preedit_attlist);
-     }
- 
-+    if (winPtr->inputContext == NULL) {
-+	/* XCreateIC failed. */
-+	return;
-+    }
-+    
-     /*
-      * Adjust the window's event mask if the IM requires it.
-      */
 @@ -790,7 +789,7 @@ InvokeGenericHandlers(
  	    int done;
  
