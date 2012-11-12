@@ -1,5 +1,5 @@
 %define majorver 8.5
-%define vers %{majorver}.12
+%define vers %{majorver}.13
 
 Summary: The graphical toolkit for the Tcl scripting language
 Name: tk
@@ -119,6 +119,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/%{name}%{majorver}/tkAppInit.c
 
 %changelog
+* Mon Nov 12 2012 Jaroslav Škarvada <jskarvad@redhat.com> - 1:8.5.13-1
+- New version
+  Resolves: rhbz#875830
+
 * Mon Jul 30 2012 Jaroslav Škarvada <jskarvad@redhat.com> - 1:8.5.12-1
 - New version
   Resolves: rhbz#843902
