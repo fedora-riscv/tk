@@ -1,7 +1,8 @@
-diff -up tk8.5.2/unix/Makefile.in.ble tk8.5.2/unix/Makefile.in
---- tk8.5.2/unix/Makefile.in.ble	2008-03-28 19:46:36.000000000 +0100
-+++ tk8.5.2/unix/Makefile.in	2008-05-19 14:45:52.000000000 +0200
-@@ -713,7 +713,7 @@ install-binaries: $(TK_LIB_FILE) $(TK_ST
+diff --git a/unix/Makefile.in b/unix/Makefile.in
+index 1da2d72..6e925d8 100644
+--- a/unix/Makefile.in
++++ b/unix/Makefile.in
+@@ -715,7 +715,7 @@ install-binaries: $(TK_LIB_FILE) $(TK_STUB_LIB_FILE) ${WISH_EXE}
  	    fi
  	@echo "Installing $(LIB_FILE) to $(DLL_INSTALL_DIR)/"
  	@@INSTALL_LIB@
