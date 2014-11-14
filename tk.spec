@@ -1,5 +1,5 @@
 %define majorver 8.6
-%define vers %{majorver}.2
+%define vers %{majorver}.3
 
 Summary: The graphical toolkit for the Tcl scripting language
 Name: tk
@@ -22,7 +22,7 @@ Conflicts: itcl <= 3.2
 Obsoletes: tile <= 0.8.2
 Provides: tile = 0.8.2
 Patch1: tk-8.6.1-make.patch
-Patch2: tk-8.6.1-conf.patch
+Patch2: tk-8.6.3-conf.patch
 # fix implicit linkage of freetype that breaks xft detection (#677692)
 Patch3: tk-8.6.1-fix-xft.patch
 
@@ -113,6 +113,11 @@ sed -i -e "s|$PWD/unix|%{_libdir}|; s|$PWD|%{_includedir}/%{name}-private|" %{bu
 %{_datadir}/%{name}%{majorver}/tkAppInit.c
 
 %changelog
+* Fri Nov 14 2014 Jaroslav Škarvada <jskarvad@redhat.com> - 1:8.6.3-1
+- New version
+  Resolves: rhbz#1163350
+- Defuzzified conf patch
+
 * Wed Aug 27 2014 Jaroslav Škarvada <jskarvad@redhat.com> - 1:8.6.2-1
 - New version
   Resolves: rhbz#1134023
