@@ -1,5 +1,5 @@
 %define majorver 8.6
-%define vers %{majorver}.3
+%define vers %{majorver}.4
 
 Summary: The graphical toolkit for the Tcl scripting language
 Name: tk
@@ -113,6 +113,9 @@ sed -i -e "s|$PWD/unix|%{_libdir}|; s|$PWD|%{_includedir}/%{name}-private|" %{bu
 %{_datadir}/%{name}%{majorver}/tkAppInit.c
 
 %changelog
+* Fri Mar 13 2015 Jaroslav Škarvada <jskarvad@redhat.com> - 1:8.6.4-1
+- New version
+
 * Fri Nov 14 2014 Jaroslav Škarvada <jskarvad@redhat.com> - 1:8.6.3-1
 - New version
   Resolves: rhbz#1163350
