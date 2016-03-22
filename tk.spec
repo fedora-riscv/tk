@@ -1,10 +1,10 @@
 %define majorver 8.6
-%define vers %{majorver}.4
+%define vers %{majorver}.5
 
 Summary: The graphical toolkit for the Tcl scripting language
 Name: tk
 Version: %{vers}
-Release: 2%{?dist}
+Release: 1%{?dist}
 Epoch:   1
 License: TCL
 Group: Development/Languages
@@ -21,10 +21,10 @@ BuildRequires: libXft-devel
 Conflicts: itcl <= 3.2
 Obsoletes: tile <= 0.8.2
 Provides: tile = 0.8.2
-Patch1: tk-8.6.1-make.patch
+Patch1: tk-8.6.5-make.patch
 Patch2: tk-8.6.3-conf.patch
 # fix implicit linkage of freetype that breaks xft detection (#677692)
-Patch3: tk-8.6.1-fix-xft.patch
+Patch3: tk-8.6.5-fix-xft.patch
 Patch4: tk-8.6.4-no-fonts-fix.patch
 
 %description
@@ -115,6 +115,10 @@ sed -i -e "s|$PWD/unix|%{_libdir}|; s|$PWD|%{_includedir}/%{name}-private|" %{bu
 %{_datadir}/%{name}%{majorver}/tkAppInit.c
 
 %changelog
+* Tue Mar 22 2016 Jaroslav Škarvada <jskarvad@redhat.com> - 1:8.6.5-1
+- New version
+  Related: rhbz#1313909
+
 * Thu Jul  2 2015 Jaroslav Škarvada <jskarvad@redhat.com> - 1:8.6.4-2
 - Fixed crash if there is no font installed (by no-fonts-fix patch)
   Resolves: rhbz#1229991

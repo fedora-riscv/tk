@@ -1,8 +1,8 @@
 diff --git a/unix/configure.in b/unix/configure.in
-index e7bf023..7d12f41 100755
+index cb412af..abfd43b 100755
 --- a/unix/configure.in
 +++ b/unix/configure.in
-@@ -485,8 +485,8 @@ if test $tk_aqua = no; then
+@@ -479,8 +479,8 @@ if test $tk_aqua = no; then
  	XFT_LIBS=`xft-config --libs 2>/dev/null` || found_xft="no"
  	if test "$found_xft" = "no" ; then
  	    found_xft=yes
