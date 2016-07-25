@@ -1,15 +1,16 @@
+%global prerelease rc1
 %define majorver 8.6
-%define vers %{majorver}.5
+%define vers %{majorver}.6
 
 Summary: The graphical toolkit for the Tcl scripting language
 Name: tk
 Version: %{vers}
-Release: 1%{?dist}
+Release: 0.1%{?prerelease:.%{prerelease}}%{?dist}
 Epoch:   1
 License: TCL
 Group: Development/Languages
 URL: http://tcl.sourceforge.net
-Source0: http://download.sourceforge.net/sourceforge/tcl/%{name}%{version}-src.tar.gz
+Source0: http://download.sourceforge.net/sourceforge/tcl/%{name}%{version}%{?prerelease}-src.tar.gz
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 Requires: tcl = %{epoch}:%{version}
 Requires(post): /sbin/ldconfig
@@ -25,7 +26,7 @@ Patch1: tk-8.6.5-make.patch
 Patch2: tk-8.6.3-conf.patch
 # fix implicit linkage of freetype that breaks xft detection (#677692)
 Patch3: tk-8.6.5-fix-xft.patch
-Patch4: tk-8.6.4-no-fonts-fix.patch
+Patch4: tk-8.6.6-no-fonts-fix.patch
 
 %description
 When paired with the Tcl scripting language, Tk provides a fast and powerful
@@ -115,6 +116,10 @@ sed -i -e "s|$PWD/unix|%{_libdir}|; s|$PWD|%{_includedir}/%{name}-private|" %{bu
 %{_datadir}/%{name}%{majorver}/tkAppInit.c
 
 %changelog
+* Mon Jul 25 2016 Jaroslav Škarvada <jskarvad@redhat.com> - 1:8.6.6-0.1.rc1
+- New version
+  Related: rhbz#1359463
+
 * Tue Mar 22 2016 Jaroslav Škarvada <jskarvad@redhat.com> - 1:8.6.5-1
 - New version
   Related: rhbz#1313909
