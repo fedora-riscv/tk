@@ -1,16 +1,15 @@
-%global prerelease rc1
 %define majorver 8.6
 %define vers %{majorver}.6
 
 Summary: The graphical toolkit for the Tcl scripting language
 Name: tk
 Version: %{vers}
-Release: 0.1%{?prerelease:.%{prerelease}}%{?dist}
+Release: 1%{?dist}
 Epoch:   1
 License: TCL
 Group: Development/Languages
 URL: http://tcl.sourceforge.net
-Source0: http://download.sourceforge.net/sourceforge/tcl/%{name}%{version}%{?prerelease}-src.tar.gz
+Source0: http://download.sourceforge.net/sourceforge/tcl/%{name}%{version}-src.tar.gz
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 Requires: tcl = %{epoch}:%{version}
 Requires(post): /sbin/ldconfig
@@ -116,6 +115,10 @@ sed -i -e "s|$PWD/unix|%{_libdir}|; s|$PWD|%{_includedir}/%{name}-private|" %{bu
 %{_datadir}/%{name}%{majorver}/tkAppInit.c
 
 %changelog
+* Wed Jul 27 2016 Jaroslav Škarvada <jskarvad@redhat.com> - 1:8.6.6-1
+- New version
+  Related: rhbz#1360516
+
 * Mon Jul 25 2016 Jaroslav Škarvada <jskarvad@redhat.com> - 1:8.6.6-0.1.rc1
 - New version
   Related: rhbz#1359463
