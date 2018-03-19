@@ -1,10 +1,10 @@
 %define majorver 8.6
-%define vers %{majorver}.7
+%define vers %{majorver}.8
 
 Summary: The graphical toolkit for the Tcl scripting language
 Name: tk
 Version: %{vers}
-Release: 3%{?dist}
+Release: 1%{?dist}
 Epoch:   1
 License: TCL
 Group: Development/Languages
@@ -114,6 +114,9 @@ sed -i -e "s|$PWD/unix|%{_libdir}|; s|$PWD|%{_includedir}/%{name}-private|" %{bu
 %{_datadir}/%{name}%{majorver}/tkAppInit.c
 
 %changelog
+* Mon Mar 19 2018 Jaroslav Škarvada <jskarvad@redhat.com> - 1:8.6.8-1
+- New version
+
 * Sun Feb 25 2018 Florian Weimer <fweimer@redhat.com> - 1:8.6.7-3
 - Late arrival for mass rebuild for Fedora 28
 
