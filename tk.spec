@@ -7,7 +7,6 @@ Version: %{vers}
 Release: 1%{?dist}
 Epoch:   1
 License: TCL
-Group: Development/Languages
 URL: http://tcl.sourceforge.net
 Source0: http://download.sourceforge.net/sourceforge/tcl/%{name}%{version}-src.tar.gz
 Requires: tcl = %{epoch}:%{version}
@@ -31,7 +30,6 @@ way to create cross-platform GUI applications.
 
 %package devel
 Summary: Tk graphical toolkit development files
-Group: Development/Languages
 Requires: %{name} = %{epoch}:%{version}-%{release}
 Requires: tcl-devel = %{epoch}:%{version}
 Requires: libX11-devel libXft-devel
