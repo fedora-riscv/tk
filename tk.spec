@@ -1,17 +1,17 @@
 %define majorver 8.6
-%define vers %{majorver}.8
+%define vers %{majorver}.9
 
 Summary: The graphical toolkit for the Tcl scripting language
 Name: tk
-Version: %{vers}
+Version: %{vers}.1
 Release: 1%{?dist}
 Epoch:   1
 License: TCL
 URL: http://tcl.sourceforge.net
 Source0: http://download.sourceforge.net/sourceforge/tcl/%{name}%{version}-src.tar.gz
-Requires: tcl = %{epoch}:%{version}
+Requires: tcl = %{epoch}:%{vers}
 BuildRequires:  gcc
-BuildRequires: tcl-devel = %{epoch}:%{version}, autoconf
+BuildRequires: tcl-devel = %{epoch}:%{vers}, autoconf
 BuildRequires: libX11-devel
 BuildRequires: libXft-devel
 # panedwindow.n from itcl conflicts
@@ -19,7 +19,7 @@ Conflicts: itcl <= 3.2
 Obsoletes: tile <= 0.8.2
 Provides: tile = 0.8.2
 Patch1: tk-8.6.5-make.patch
-Patch2: tk-8.6.7-conf.patch
+Patch2: tk-8.6.9.1-conf.patch
 # fix implicit linkage of freetype that breaks xft detection (#677692)
 Patch3: tk-8.6.5-fix-xft.patch
 Patch4: tk-8.6.7-no-fonts-fix.patch
@@ -31,7 +31,7 @@ way to create cross-platform GUI applications.
 %package devel
 Summary: Tk graphical toolkit development files
 Requires: %{name} = %{epoch}:%{version}-%{release}
-Requires: tcl-devel = %{epoch}:%{version}
+Requires: tcl-devel = %{epoch}:%{vers}
 Requires: libX11-devel libXft-devel
 
 %description devel
@@ -41,7 +41,7 @@ way to create cross-platform GUI applications.
 The package contains the development files and man pages for tk.
 
 %prep
-%setup -n %{name}%{version} -q
+%setup -n %{name}%{vers} -q
 
 %patch1 -p1 -b .make
 %patch2 -p1 -b .conf
@@ -107,6 +107,9 @@ sed -i -e "s|$PWD/unix|%{_libdir}|; s|$PWD|%{_includedir}/%{name}-private|" %{bu
 %{_datadir}/%{name}%{majorver}/tkAppInit.c
 
 %changelog
+* Wed Nov  6 2019 Tom Callaway <spot@fedoraproject.org> - 1:8.6.9.1-1
+- update to 8.6.9.1
+
 * Mon Mar 19 2018 Jaroslav Škarvada <jskarvad@redhat.com> - 1:8.6.8-1
 - New version
 
