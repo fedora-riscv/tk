@@ -1,7 +1,8 @@
-diff -up tk8.6.9/unix/tcl.m4.conf tk8.6.9/unix/tcl.m4
---- tk8.6.9/unix/tcl.m4.conf	2019-11-06 16:03:44.836585545 -0500
-+++ tk8.6.9/unix/tcl.m4	2019-11-06 16:06:27.910179543 -0500
-@@ -1407,12 +1407,12 @@ AC_DEFUN([SC_CONFIG_CFLAGS], [
+diff --git a/unix/tcl.m4 b/unix/tcl.m4
+index 0e146e4..613a276 100644
+--- a/unix/tcl.m4
++++ b/unix/tcl.m4
+@@ -1410,12 +1410,12 @@ AC_DEFUN([SC_CONFIG_CFLAGS], [
  	    # get rid of the warnings.
  	    #CFLAGS_OPTIMIZE="${CFLAGS_OPTIMIZE} -D__NO_STRING_INLINES -D__NO_MATH_INLINES"
  

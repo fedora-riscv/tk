@@ -1,9 +1,9 @@
 %define majorver 8.6
-%define vers %{majorver}.9
+%define vers %{majorver}.10
 
 Summary: The graphical toolkit for the Tcl scripting language
 Name: tk
-Version: %{vers}.1
+Version: %{vers}
 Release: 1%{?dist}
 Epoch:   1
 License: TCL
@@ -18,11 +18,9 @@ BuildRequires: libXft-devel
 Conflicts: itcl <= 3.2
 Obsoletes: tile <= 0.8.2
 Provides: tile = 0.8.2
-Patch1: tk-8.6.5-make.patch
-Patch2: tk-8.6.9.1-conf.patch
-# fix implicit linkage of freetype that breaks xft detection (#677692)
-Patch3: tk-8.6.5-fix-xft.patch
-Patch4: tk-8.6.7-no-fonts-fix.patch
+Patch1: tk-8.6.10-make.patch
+Patch2: tk-8.6.10-conf.patch
+Patch3: tk-8.6.7-no-fonts-fix.patch
 
 %description
 When paired with the Tcl scripting language, Tk provides a fast and powerful
@@ -45,8 +43,7 @@ The package contains the development files and man pages for tk.
 
 %patch1 -p1 -b .make
 %patch2 -p1 -b .conf
-%patch3 -p1 -b .fix-xft
-%patch4 -p1 -b .no-fonts-fix
+%patch3 -p1 -b .no-fonts-fix
 
 %build
 cd unix
@@ -95,7 +92,7 @@ sed -i -e "s|$PWD/unix|%{_libdir}|; s|$PWD|%{_includedir}/%{name}-private|" %{bu
 %{_libdir}/%{name}%{majorver}
 %{_mandir}/man1/*
 %{_mandir}/mann/*
-%doc README changes license.terms
+%doc README.md changes license.terms
 
 %files devel
 %{_includedir}/*
@@ -107,6 +104,11 @@ sed -i -e "s|$PWD/unix|%{_libdir}|; s|$PWD|%{_includedir}/%{name}-private|" %{bu
 %{_datadir}/%{name}%{majorver}/tkAppInit.c
 
 %changelog
+* Tue Nov 26 2019 Jaroslav Škarvada <jskarvad@redhat.com> - 1:8.6.10-1
+- New version
+- Upated patches
+- Dropped fix-xft patch (upstreamed)
+
 * Wed Nov  6 2019 Tom Callaway <spot@fedoraproject.org> - 1:8.6.9.1-1
 - update to 8.6.9.1
 
