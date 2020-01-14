@@ -4,7 +4,7 @@
 Summary: The graphical toolkit for the Tcl scripting language
 Name: tk
 Version: %{vers}
-Release: 1%{?dist}
+Release: 2%{?dist}
 Epoch:   1
 License: TCL
 URL: http://tcl.sourceforge.net
@@ -23,6 +23,7 @@ Patch2: tk-8.6.7-conf.patch
 # fix implicit linkage of freetype that breaks xft detection (#677692)
 Patch3: tk-8.6.5-fix-xft.patch
 Patch4: tk-8.6.7-no-fonts-fix.patch
+Patch5: tk-8.6.8-font-sizes-fix.patch
 
 %description
 When paired with the Tcl scripting language, Tk provides a fast and powerful
@@ -47,6 +48,7 @@ The package contains the development files and man pages for tk.
 %patch2 -p1 -b .conf
 %patch3 -p1 -b .fix-xft
 %patch4 -p1 -b .no-fonts-fix
+%patch5 -p1 -b .font-sizes-fix
 
 %build
 cd unix
@@ -107,6 +109,10 @@ sed -i -e "s|$PWD/unix|%{_libdir}|; s|$PWD|%{_includedir}/%{name}-private|" %{bu
 %{_datadir}/%{name}%{majorver}/tkAppInit.c
 
 %changelog
+* Tue Jan 14 2020 Jaroslav Škarvada <jskarvad@redhat.com> - 1:8.6.8-2
+- Fixed font sizes
+  Resolves: rhbz#1244729
+
 * Mon Mar 19 2018 Jaroslav Škarvada <jskarvad@redhat.com> - 1:8.6.8-1
 - New version
 
