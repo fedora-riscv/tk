@@ -5,7 +5,7 @@
 Summary: The graphical toolkit for the Tcl scripting language
 Name: tk
 Version: %{vers}
-Release: 1%{?dist}
+Release: 2%{?dist}
 Epoch:   1
 License: TCL AND HPND-Pbmplus AND CC-BY-SA-3.0 AND MIT-open-group AND MIT
 URL: http://tcl.sourceforge.net
@@ -46,7 +46,8 @@ The package contains the development files and man pages for tk.
 %build
 cd unix
 autoconf
-%configure --enable-threads
+%configure --enable-threads \
+--disable-zipfs
 %make_build CFLAGS="%{optflags}" TK_LIBRARY=%{_datadir}/%{name}%{majorver}
 
 %check
@@ -108,6 +109,9 @@ ln -s %{_bindir}/wish %{_bindir}/wish%{majorver} %{buildroot}%{_usr}/bin/
 %{_mandir}/man3/*
 
 %changelog
+* Tue Jan 14 2025 Jaroslav Škarvada <jskarvad@redhat.com> - 1:9.0.0-2
+- Disabled zipfs
+
 * Thu Oct 10 2024 Jaroslav Škarvada <jskarvad@redhat.com> - 1:9.0.0-1
 - New version
   Related: rhbz#2315280
